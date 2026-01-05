@@ -1,6 +1,7 @@
 import { defineConfig } from 'vite';
 import { resolve } from 'path';
 import { renameSync, existsSync, rmSync, readFileSync, writeFileSync } from 'fs';
+import vue from '@vitejs/plugin-vue';
 
 export default defineConfig({
   build: {
@@ -21,6 +22,7 @@ export default defineConfig({
   },
   publicDir: 'public',
   plugins: [
+    vue(),
     {
       name: 'fix-extension-paths',
       closeBundle() {
